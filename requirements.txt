@@ -1,0 +1,11 @@
+#python 3.12
+tqdm==4.67.1
+numpy==2.26
+onnxruntime-gpu==1.23.2
+onnxscript==0.5.7
+anomalib==2.2.0
+albumentations==2.0.8
+
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.9.0+cu126
+torchvision==0.24.0+cu126

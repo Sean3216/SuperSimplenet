@@ -1,0 +1,50 @@
+
+## Global conf
+results_save_path: results
+seed: 42
+model_inp_img: [480, 480]
+device: cuda
+
+## Train config
+datasets_folder: ./datasets/dummy_dataset_name
+dataset_name: dummy_dataset_name
+categories: [ #later use this for camera category
+  "cam_1"
+]
+setting: unsupervised # choose one of the following [unsupervised, weakly_supervised, mixed_supervision, fully_supervised]
+num_workers: 8
+setup_name: superSimpleNet
+backbone: wide_resnet50_2
+layers: [layer2, layer3]
+patch_size: 3
+noise: true
+perlin: true
+no_anomaly: empty
+bad: true
+overlap: true # makes no difference, just faster if false to avoid computation. unsup = true, sup = false. Why? need to check how the model works first
+adapt_cls_feat: false  # (JIMS extension) cls features are not adapted
+noise_std: 0.015
+perlin_thr: 0.6
+batch: 6
+epochs: 300
+flips: false  # makes no difference, just faster if false to avoid computation. unsup = false, sup = true. Why? need to check how the model works first
+seg_lr: 0.0002
+dec_lr: 0.0002
+adapt_lr: 0.0001
+gamma: 0.4
+stop_grad: true #unsup = true, sup = false. Why? need to check how the model works first
+clip_grad: false #unsup = false, sup = true. Why? need to check how the model works first
+eval_step_size: 4
+dt: [3, 2]  # only added when sup. Why? need to check how the model works first
+dilate: 7   # only added when sup. Why? need to check how the model works first
+ratio_seg: 1
+
+## Prediction config
+model_weights_dir: results/superSimpleNet/checkpoints/dummy_dataset_name/cam_1/1/weights.pt #testmod/weights.pt
+predict_image_dir: datasets/dummy_dataset_name/cam_1/test/good #testdata
+image_save_path: null  # set to save images
+score_save_path: null  # set to save scores
+
+## Export config (only considers onnx)
+opset: 18
+export_path: results/superSimpleNet/onnx/model.onnx
